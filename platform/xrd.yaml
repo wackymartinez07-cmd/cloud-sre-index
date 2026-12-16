@@ -1,0 +1,29 @@
+apiVersion: apiextensions.crossplane.io/v2
+kind: CompositeResourceDefinition
+metadata:
+  name: sresandboxes.labs.local
+spec:
+  scope: Namespaced
+  group: labs.local
+  names:
+    kind: SreSandbox
+    plural: sresandboxes
+  versions:
+    - name: v1alpha1
+      served: true
+      referenceable: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          required: [spec]
+          properties:
+            spec:
+              type: object
+              required: [scenario, runId]
+              properties:
+                scenario:
+                  type: string
+                  enum: [healthy, incident]
+                runId:
+                  type: string
+                  pattern: '^[a-f0-9]{16}$'

@@ -1,0 +1,88 @@
+#!/usr/local/bin/python
+import http.server
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import sys
+import time
+
+from sandbox import WORK, check, guard_tests
+
+
+def mounted():
+    root = Path('/drill')
+    check((root / 'runId').read_text().strip() == os.environ['LAB_RUN'], 'foreign mount')
+    return (root / 'scenario').read_text().strip()
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == '/healthz':
+            data = b'ok\n'
+        elif self.path == '/metrics':
+            metrics = WORK / 'metrics'
+            data = metrics.read_bytes() if metrics.exists() else b'# awaiting observations\n'
+        else:
+            self.send_error(404)
+            return
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/plain; version=0.0.4')
+        self.send_header('Content-Length', str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def log_message(self, *args):
+        pass
+
+
+phase, = sys.argv[1:]
+run = os.environ['LAB_RUN']
+check(re.fullmatch('[a-f0-9]{16}', run), 'invalid run id')
+kind = os.environ['LAB_RUNTIME'] == 'kind'
+if not kind:
+    check({p.name for p in Path('/sys/class/net').iterdir()} == {'lo'}, 'network is not loopback-only')
+for key in os.environ:
+    check(not key.lower().endswith('_proxy') and not key.startswith(('AWS_ENDPOINT_URL', 'ARM_ENDPOINT', 'GOOGLE_APPLICATION_CREDENTIALS')), 'host configuration refused')
+os.environ.update(TF_VAR_run_id=run, TF_IN_AUTOMATION='1', CHECKPOINT_DISABLE='1',
+                  AWS_EC2_METADATA_DISABLED='true', GOOGLE_OAUTH_ACCESS_TOKEN='local-test',
+                  SSL_CERT_FILE=str(WORK / 'floci.crt'), HOME=str(WORK), LAB_PHASE=phase)
+os.chdir('/opt/project')
+if phase == 'serve':
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    if kind:
+        mounted()
+        http.server.ThreadingHTTPServer(('127.0.0.1', 8080), Handler).serve_forever()
+    else:
+        while True:
+            time.sleep(3600)
+elif phase in ('healthy', 'incident'):
+    if kind and mounted() != phase:
+        sys.exit('phase rejected by mounted scenario')
+    verify = os.environ['LAB_ACTION'] == 'verify'
+    events = WORK / 'events.jsonl'
+    offset = events.stat().st_size if events.exists() else 0
+    command = ['pytest', '-q', 'tests'] if verify else ['src.drill', phase]
+    if verify:
+        os.environ['PYTEST_PLUGINS'] = 'strict_phases'
+        guard_tests()
+    result = subprocess.run([sys.executable, '-m', *command], timeout=240)
+    if result.returncode:
+        sys.exit(result.returncode)
+    if kind:
+        signals = WORK / 'metrics'
+        check(events.is_file() and events.stat().st_size > offset and signals.is_file(),
+              'missing phase events or metrics')
+        if verify:
+            with events.open('rb') as stream:
+                stream.seek(offset)
+                sys.stdout.buffer.write(stream.read())
+            print(signals.read_text().strip(), flush=True)
+    from lifecycle import stable
+    stable()
+elif phase in ('provision', 'cleanup'):
+    from lifecycle import provision, cleanup
+    (provision if phase == 'provision' else cleanup)()
+else:
+    sys.exit('unknown runner phase')

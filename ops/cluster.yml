@@ -1,0 +1,27 @@
+---
+- name: Bootstrap one owned rootless kind cluster
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  become: false
+  environment:
+    KIND_EXPERIMENTAL_PROVIDER: podman
+    KUBECONFIG: "{{ run_dir }}/kubeconfig"
+    HELM_CACHE_HOME: "{{ run_dir }}/helm-cache"
+    HELM_CONFIG_HOME: "{{ run_dir }}/helm-config"
+    HELM_DATA_HOME: "{{ run_dir }}/helm-data"
+  tasks:
+    - name: Require a delegated Linux cgroup v2 and rootless Podman
+      ansible.builtin.command:
+        argv: "{{ delegated + [ansible_playbook_python, playbook_dir + '/cluster.py', 'preflight', run_dir] }}"
+      changed_when: false
+    - name: Create a loopback-only API server in the new cluster
+      ansible.builtin.command:
+        argv: "{{ delegated + [cache_dir + '/kind', 'create', 'cluster', '--name', cluster_name, '--kubeconfig', run_dir + '/kubeconfig', '--image', node_image, '--config', run_dir + '/kind.yaml', '--wait', '3m'] }}"
+    - name: Validate cluster identity before installing controllers
+      ansible.builtin.command:
+        argv: ["{{ ansible_playbook_python }}", "{{ playbook_dir }}/cluster.py", bootstrap, "{{ run_dir }}"]
+      register: bootstrap
+    - name: Show the verified isolation and bootstrap gates
+      ansible.builtin.debug:
+        var: bootstrap.stdout_lines

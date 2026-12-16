@@ -1,0 +1,8 @@
+[project]
+name = "cloud-sre-index"
+version = "1.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = ["ansible-core==2.22.1"]
+
+[tool.uv]
+package = false

@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Cloud incident drills · Eight independent repositories",
+    "output": "portfolio.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "components": [
+    {
+      "id": "index",
+      "type": "frontend",
+      "label": "cloud-sre-index",
+      "sublabel": "Catalog and operator"
+    },
+    {
+      "id": "aws",
+      "type": "cloud",
+      "label": "aws-sre-labs",
+      "sublabel": "Five change drills"
+    },
+    {
+      "id": "gcp",
+      "type": "cloud",
+      "label": "gcp-sre-labs",
+      "sublabel": "Five signal drills"
+    },
+    {
+      "id": "azure",
+      "type": "cloud",
+      "label": "azure-sre-labs",
+      "sublabel": "Five recovery drills"
+    },
+    {
+      "id": "release",
+      "type": "backend",
+      "label": "aws-release-guard",
+      "sublabel": "Blue/green cutover"
+    },
+    {
+      "id": "burn",
+      "type": "backend",
+      "label": "gcp-burn-rate",
+      "sublabel": "Multi-window paging"
+    },
+    {
+      "id": "repair",
+      "type": "backend",
+      "label": "azure-repair-queue",
+      "sublabel": "Fenced workers"
+    },
+    {
+      "id": "continuity",
+      "type": "database",
+      "label": "multicloud-continuity",
+      "sublabel": "Verified release copies"
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-1",
+      "from": "index",
+      "to": "aws",
+      "label": "AWS pod",
+      "variant": "default"
+    },
+    {
+      "id": "edge-2",
+      "from": "index",
+      "to": "gcp",
+      "label": "GCP pod",
+      "variant": "default"
+    },
+    {
+      "id": "edge-3",
+      "from": "index",
+      "to": "azure",
+      "label": "Azure pod",
+      "variant": "default"
+    },
+    {
+      "id": "edge-4",
+      "from": "index",
+      "to": "release",
+      "label": "Release XR",
+      "variant": "default"
+    },
+    {
+      "id": "edge-5",
+      "from": "index",
+      "to": "burn",
+      "label": "Paging XR",
+      "variant": "default"
+    },
+    {
+      "id": "edge-6",
+      "from": "index",
+      "to": "repair",
+      "label": "Repair XR",
+      "variant": "default"
+    },
+    {
+      "id": "edge-7",
+      "from": "index",
+      "to": "continuity",
+      "label": "Three-cloud XR",
+      "variant": "emphasis"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Independent local checkouts",
+      "wraps": [
+        "index",
+        "aws",
+        "gcp",
+        "azure",
+        "release",
+        "burn",
+        "repair",
+        "continuity"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "What to run",
+      "items": [
+        "A lab uses the index and one provider collection.",
+        "A larger drill uses the index and its own repository."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "What stays separate",
+      "items": [
+        "Each exercise gets a fresh sandbox.",
+        "The capstone runs all three emulators. It does not import the flagships."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "What to inspect",
+      "items": [
+        "The operator checks service reads, infrastructure drift and cleanup.",
+        "Production maps describe designs, not live infrastructure."
+      ]
+    }
+  ]
+}

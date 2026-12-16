@@ -1,0 +1,194 @@
+[
+  {
+    "id": "aws-01",
+    "repo": "aws-sre-labs",
+    "path": "labs/ingress-drift",
+    "providers": [
+      "aws"
+    ],
+    "runtime": "pod",
+    "title": "Repair public ingress without losing the private rule"
+  },
+  {
+    "id": "aws-02",
+    "repo": "aws-sre-labs",
+    "path": "labs/secret-cutover",
+    "providers": [
+      "aws"
+    ],
+    "runtime": "pod",
+    "title": "Reject a bad secret and roll back a promotion"
+  },
+  {
+    "id": "aws-03",
+    "repo": "aws-sre-labs",
+    "path": "labs/checkpoint-restart",
+    "providers": [
+      "aws"
+    ],
+    "runtime": "pod",
+    "title": "Replay a stream after a checkpoint crash"
+  },
+  {
+    "id": "aws-04",
+    "repo": "aws-sre-labs",
+    "path": "labs/maintenance-gate",
+    "providers": [
+      "aws"
+    ],
+    "runtime": "pod",
+    "title": "Fail closed on incomplete change signals"
+  },
+  {
+    "id": "aws-05",
+    "repo": "aws-sre-labs",
+    "path": "labs/log-forensics",
+    "providers": [
+      "aws"
+    ],
+    "runtime": "pod",
+    "title": "Find failed requests across paginated log streams"
+  },
+  {
+    "id": "gcp-01",
+    "repo": "gcp-sre-labs",
+    "path": "labs/manifest-race",
+    "providers": [
+      "gcp"
+    ],
+    "runtime": "pod",
+    "title": "Prevent two writers from replacing the same manifest"
+  },
+  {
+    "id": "gcp-02",
+    "repo": "gcp-sre-labs",
+    "path": "labs/page-routing",
+    "providers": [
+      "gcp"
+    ],
+    "runtime": "pod",
+    "title": "Page once despite message redelivery"
+  },
+  {
+    "id": "gcp-03",
+    "repo": "gcp-sre-labs",
+    "path": "labs/key-rotation",
+    "providers": [
+      "gcp"
+    ],
+    "runtime": "pod",
+    "title": "Recover reads after disabling an old key"
+  },
+  {
+    "id": "gcp-04",
+    "repo": "gcp-sre-labs",
+    "path": "labs/missing-signal",
+    "providers": [
+      "gcp"
+    ],
+    "runtime": "pod",
+    "title": "Distinguish a quiet interval from missing telemetry"
+  },
+  {
+    "id": "gcp-05",
+    "repo": "gcp-sre-labs",
+    "path": "labs/broken-pager",
+    "providers": [
+      "gcp"
+    ],
+    "runtime": "pod",
+    "title": "Repair an alert policy with no enabled route"
+  },
+  {
+    "id": "azure-01",
+    "repo": "azure-sre-labs",
+    "path": "labs/leader-lease",
+    "providers": [
+      "azure"
+    ],
+    "runtime": "pod",
+    "title": "Reject a stale leader after a lease transfer"
+  },
+  {
+    "id": "azure-02",
+    "repo": "azure-sre-labs",
+    "path": "labs/lost-receipt",
+    "providers": [
+      "azure"
+    ],
+    "runtime": "pod",
+    "title": "Recover a queue message after a stale delete"
+  },
+  {
+    "id": "azure-03",
+    "repo": "azure-sre-labs",
+    "path": "labs/maintenance-budget",
+    "providers": [
+      "azure"
+    ],
+    "runtime": "pod",
+    "title": "Serialize competing claims for one maintenance slot"
+  },
+  {
+    "id": "azure-04",
+    "repo": "azure-sre-labs",
+    "path": "labs/private-dns-drift",
+    "providers": [
+      "azure"
+    ],
+    "runtime": "pod",
+    "title": "Correct an address without overwriting a newer edit"
+  },
+  {
+    "id": "azure-05",
+    "repo": "azure-sre-labs",
+    "path": "labs/vault-recovery",
+    "providers": [
+      "azure"
+    ],
+    "runtime": "pod",
+    "title": "Recover both versions of a deleted secret"
+  },
+  {
+    "id": "aws-release-guard",
+    "repo": "aws-release-guard",
+    "path": ".",
+    "providers": [
+      "aws"
+    ],
+    "runtime": "kind",
+    "title": "Roll back a bad blue/green cutover"
+  },
+  {
+    "id": "gcp-burn-rate",
+    "repo": "gcp-burn-rate",
+    "path": ".",
+    "providers": [
+      "gcp"
+    ],
+    "runtime": "kind",
+    "title": "Page on sustained impact, not duplicate telemetry"
+  },
+  {
+    "id": "azure-repair-queue",
+    "repo": "azure-repair-queue",
+    "path": ".",
+    "providers": [
+      "azure"
+    ],
+    "runtime": "kind",
+    "title": "Fence and resume competing repair workers"
+  },
+  {
+    "id": "multicloud-continuity",
+    "repo": "multicloud-continuity",
+    "path": ".",
+    "providers": [
+      "aws",
+      "gcp",
+      "azure"
+    ],
+    "runtime": "kind",
+    "title": "Serve verified release bytes through primary failure"
+  }
+]

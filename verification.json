@@ -1,0 +1,729 @@
+{
+  "scope": "Local Linux amd64 runs only. Timing is from the observed run, not an availability target or benchmark.",
+  "screenshots": {
+    "cloud-sre-index/architecture/run.png": "66ec303ea07dc3de04b72c290166eb3f1bbf5efe32e88c90fdcfa34bdc4cb97e",
+    "aws-sre-labs/labs/ingress-drift/architecture/run.png": "bdb248fbca15deba35dd20727c89250ada9cbb0bedca0699bff908a33644a044",
+    "aws-sre-labs/labs/secret-cutover/architecture/run.png": "97cd4ce1af70d0fd01b6be330938c38c487a40f6b8c6d47a6da6171b3d5fa045",
+    "aws-sre-labs/labs/checkpoint-restart/architecture/run.png": "b1a3950fb19c48236b403c49f7c9d98de6b936f6bf04cb9ee52290b5d27bda7e",
+    "aws-sre-labs/labs/maintenance-gate/architecture/run.png": "92e96031c4eb07f7bdc76bc2cee4f065fb7fc06e096c6122a0740e82fe1fef39",
+    "aws-sre-labs/labs/log-forensics/architecture/run.png": "48ef2295fd468914b9d7ff23f38b6acff8f07414f332afa7e35cec93cce53789",
+    "gcp-sre-labs/labs/manifest-race/architecture/run.png": "549a20d04c0c804ddbe489408cdcfe1625d70dd29c18671c09adf4fafa1c2966",
+    "gcp-sre-labs/labs/page-routing/architecture/run.png": "97fee7f30aac98ac7d37bd0065f470cec67a7e7a1e7ee4cbb69c30fea0831553",
+    "gcp-sre-labs/labs/key-rotation/architecture/run.png": "7cc206dd7124d06bd04065c38849d275b88b1874f48f05aa5084ac9375ce4709",
+    "gcp-sre-labs/labs/missing-signal/architecture/run.png": "943ce075b266ffb78cae158d3ec4af196f92cc18331d3f5dc038dcda06f46ee5",
+    "gcp-sre-labs/labs/broken-pager/architecture/run.png": "9075f6f2114f50541f285d549032e518fe15c15109f7e04de74467be72e83aa6",
+    "azure-sre-labs/labs/leader-lease/architecture/run.png": "c376e4f010a3480c8004b27ca43672ff37ac40ee4c6e9435ca4b74bb94a90108",
+    "azure-sre-labs/labs/lost-receipt/architecture/run.png": "c1e63686ea6c4bfe47598abdbf49f7d8c732c0f17e3dc6fcf6ff5fe3ee1ccbdf",
+    "azure-sre-labs/labs/maintenance-budget/architecture/run.png": "74a48904d144f26581ca9f82e1a49fc9c31bf8bd278b90f772eec177788378c5",
+    "azure-sre-labs/labs/private-dns-drift/architecture/run.png": "681617d6837722e933e901413c63411b9d5f970a781e001ae22dce8391cf922f",
+    "azure-sre-labs/labs/vault-recovery/architecture/run.png": "cda0dff2d21366bc3dcba5838de6250a953ba19a64314643df47658128f1c854",
+    "aws-release-guard/architecture/run.png": "fe34c178648e10a0ac79ad0062a1eefea2459a489f28bb02ec1f7f1e6967f22e",
+    "gcp-burn-rate/architecture/run.png": "99e3a917aa59cd11c8b6e01ed8a31829b1d65cc6eadb337c521d0bee929a4106",
+    "azure-repair-queue/architecture/run.png": "f4cfef1b142f8178860a2277e88502ffb38f1f784077ace4d5465405c0fb094c",
+    "multicloud-continuity/architecture/run.png": "f0c927284f6c8ac9dde6e2bf2d6adf6dccc5f4c8ce2c4804ed1087280b191695"
+  },
+  "tools": {
+    "opentofu": "1.13.11",
+    "kind": "0.33.0",
+    "kubernetes": "1.37.0",
+    "helm": "4.3.3",
+    "crossplane": "2.5.0",
+    "function_patch_and_transform": "0.11.3",
+    "archify": "3.3.5",
+    "chromium": "156.0.8078.149-1~deb12u1"
+  },
+  "providers": {
+    "aws": {
+      "provider": "aws",
+      "version": "5.100.0",
+      "emulator": "2.6.0"
+    },
+    "gcp": {
+      "provider": "google",
+      "version": "7.36.0",
+      "emulator": "0.14.0+kms.1",
+      "upstream": "0.14.0",
+      "local_build": {
+        "source_commit": "8c909f5fa74e81489b4e7d93f9144bfc75582337",
+        "patch_sha256": "1d3fc02d9814e15cd00f15f592ecc945aebae5e6590d869bcc281756ad158b65",
+        "image_id": "sha256:a305047d5a210803acfa6f1918964c5323d0c04941a8bb93146534daf2a1262a",
+        "manifest_digest": "sha256:2cba81f2f99ef91b8ec6d88da1e744cf1bbb9a3baa4e1c760bf5346f58c5157f",
+        "kms_tests": {
+          "service_passed": 25,
+          "rest_passed": 15,
+          "grpc_passed": 9,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "azure": {
+      "provider": "azurerm",
+      "version": "3.117.1",
+      "emulator": "0.18.0"
+    }
+  },
+  "interpretation": {
+    "plans": "OpenTofu detailed exit codes: 2 = reviewed change, 0 = no difference.",
+    "cleanup": "State and live resource checks ran before sandbox removal. KMS identities and soft-deletion histories may remain until emulator shutdown.",
+    "incident": "All seven projects using Google Cloud ran on the local KMS build. Its recorded image ID and manifest digest identify this build, not a published release. See blockers.md for the stock image comparison."
+  },
+  "summary": {
+    "projects": 19,
+    "passed": 19,
+    "failed": 0,
+    "reconciled": 4,
+    "archify_browser_and_svg": 24
+  },
+  "projects": [
+    {
+      "id": "aws-01",
+      "runtime": "pod",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 2,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2,
+        "repair_demo": 2,
+        "after_repair_demo": 0
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      }
+    },
+    {
+      "id": "aws-02",
+      "runtime": "pod",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 1,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      }
+    },
+    {
+      "id": "aws-03",
+      "runtime": "pod",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 1,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      },
+      "demo": {
+        "checkpoint_before_restart": 1,
+        "sink_rows_before_restart": 2,
+        "suppressed_replays": 1,
+        "final_rows": 3,
+        "sum": 10,
+        "checkpoint_after_empty_read": 3
+      }
+    },
+    {
+      "id": "aws-04",
+      "runtime": "pod",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 2,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      }
+    },
+    {
+      "id": "aws-05",
+      "runtime": "pod",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 1,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      }
+    },
+    {
+      "id": "gcp-01",
+      "runtime": "pod",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 1,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      }
+    },
+    {
+      "id": "gcp-02",
+      "runtime": "pod",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 3,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      }
+    },
+    {
+      "id": "gcp-03",
+      "runtime": "pod",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 2,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true,
+        "residual": "KMS identities remained in memory until pod removal."
+      },
+      "incident": {
+        "state_read_back": "DISABLED",
+        "stock_emulator_http": 200,
+        "expected": "FAILED_PRECONDITION",
+        "observed_http": 400,
+        "observed_status": "FAILED_PRECONDITION",
+        "v2_usable": true,
+        "both_decrypt_after_reenable": true
+      }
+    },
+    {
+      "id": "gcp-04",
+      "runtime": "pod",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 1,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      }
+    },
+    {
+      "id": "gcp-05",
+      "runtime": "pod",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 2,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2,
+        "repair_demo": 2,
+        "after_repair_demo": 0
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      }
+    },
+    {
+      "id": "azure-01",
+      "runtime": "pod",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 2,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      }
+    },
+    {
+      "id": "azure-02",
+      "runtime": "pod",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 2,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      }
+    },
+    {
+      "id": "azure-03",
+      "runtime": "pod",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 2,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      }
+    },
+    {
+      "id": "azure-04",
+      "runtime": "pod",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 2,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      }
+    },
+    {
+      "id": "azure-05",
+      "runtime": "pod",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 2,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true,
+        "residual": "Any retained vault soft-delete history ended with the emulator."
+      }
+    },
+    {
+      "id": "aws-release-guard",
+      "runtime": "kind",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 2,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      },
+      "live_checks": {
+        "control_peer_reachable": true,
+        "loopback_reachable": true,
+        "peer_egress_denied": true,
+        "imported_images_verified": true,
+        "function_installed_healthy": true,
+        "xrd_established": true,
+        "healthy_and_incident_mounts": true,
+        "wrong_phase_rejected": true,
+        "configmap_recreated_new_uid": true,
+        "incident_data_preserved": true,
+        "xr_and_composed_objects_removed": true
+      },
+      "observed": {
+        "release_probes_total": 230,
+        "release_rollbacks_total": 2,
+        "post_switch_recovery_ms": 8.495,
+        "crash_recovery_ms": 10.407,
+        "completed_decisions": 4,
+        "lost_committed": 0
+      }
+    },
+    {
+      "id": "gcp-burn-rate",
+      "runtime": "kind",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 3,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 4,
+        "incident_passed": 4,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      },
+      "live_checks": {
+        "control_peer_reachable": true,
+        "loopback_reachable": true,
+        "peer_egress_denied": true,
+        "imported_images_verified": true,
+        "function_installed_healthy": true,
+        "xrd_established": true,
+        "healthy_and_incident_mounts": true,
+        "wrong_phase_rejected": true,
+        "configmap_recreated_new_uid": true,
+        "incident_data_preserved": true,
+        "xr_and_composed_objects_removed": true
+      },
+      "observed": {
+        "opening_burn": {
+          "5m": 20,
+          "60m": 20
+        },
+        "closing_burn": {
+          "5m": 0,
+          "60m": 18.181818181818183
+        },
+        "incident_pages_total": 1,
+        "ingestor_recovery_ms": 326.449,
+        "outbox_recovery_ms": 816.007,
+        "committed_records": 70,
+        "lost_records": 0
+      }
+    },
+    {
+      "id": "azure-repair-queue",
+      "runtime": "kind",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 2,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      },
+      "live_checks": {
+        "control_peer_reachable": true,
+        "loopback_reachable": true,
+        "peer_egress_denied": true,
+        "imported_images_verified": true,
+        "function_installed_healthy": true,
+        "xrd_established": true,
+        "healthy_and_incident_mounts": true,
+        "wrong_phase_rejected": true,
+        "configmap_recreated_new_uid": true,
+        "incident_data_preserved": true,
+        "xr_and_composed_objects_removed": true
+      },
+      "observed": {
+        "repair_applied_total": 2,
+        "repair_conflicts_total": 2,
+        "repair_quarantined_total": 1,
+        "recovery_ms": 6475.592,
+        "observed_lost_records": 0
+      }
+    },
+    {
+      "id": "multicloud-continuity",
+      "runtime": "kind",
+      "verify": "passed",
+      "repeat_prepare_changes": 0,
+      "reviewed_resources": 4,
+      "plans": {
+        "create": 2,
+        "after_apply": 0,
+        "after_healthy": 0,
+        "after_incident": 0,
+        "destroy": 2
+      },
+      "pytest": {
+        "healthy_passed": 1,
+        "incident_passed": 1,
+        "incident_failed": 0
+      },
+      "cleanup": {
+        "state_empty": true,
+        "resource_checks": "passed",
+        "sandbox_removed": true
+      },
+      "live_checks": {
+        "control_peer_reachable": true,
+        "loopback_reachable": true,
+        "peer_egress_denied": true,
+        "imported_images_verified": true,
+        "function_installed_healthy": true,
+        "xrd_established": true,
+        "healthy_and_incident_mounts": true,
+        "wrong_phase_rejected": true,
+        "configmap_recreated_new_uid": true,
+        "incident_data_preserved": true,
+        "xr_and_composed_objects_removed": true
+      },
+      "observed": {
+        "epochs": [
+          "aws/1",
+          "azure/2",
+          "aws/3"
+        ],
+        "replicated_bytes": 47,
+        "witness_reads_per_normal_request": 1,
+        "acknowledged": 1,
+        "conditional_statuses": [
+          200,
+          412
+        ],
+        "local_recovery_ms": 32.262,
+        "continuity_checksum_failures_total": 2,
+        "continuity_promotions_total": 1,
+        "continuity_epoch": 3,
+        "lost_committed_releases": 0
+      },
+      "demo": {
+        "epochs": [
+          "aws/1",
+          "azure/2",
+          "aws/3"
+        ],
+        "conditional_statuses": [
+          200,
+          412
+        ],
+        "local_recovery_ms": 31.437,
+        "lost_committed_releases": 0,
+        "digest_matches_verification": true,
+        "configmap_recreated": true,
+        "cleanup": "passed"
+      }
+    }
+  ],
+  "guard_checks": {
+    "origins": "Off-loopback URL and userinfo origin rejected before outbound resolution or connection.",
+    "redirect": "A loopback server returned a real 302 to https://example.invalid. The client refused to follow it.",
+    "ownership": "Foreign run label rejected. The cluster runner also rejected an unbound configuration and a foreign controller UID.",
+    "local_gcp_image": "Missing and mismatched build receipts were rejected before launching a workload.",
+    "negative_catalog": [
+      "unknown ID",
+      "duplicate ID",
+      "missing project",
+      "path escape",
+      "wrong runtime",
+      "missing checkout",
+      "symlink checkout",
+      "unexpected sibling"
+    ],
+    "negative_publication": [
+      "broken link",
+      "private paths",
+      "keys and certificates",
+      "raw state or plan",
+      "credentials",
+      "stale SVG",
+      "missing browser gate"
+    ]
+  },
+  "interruptions": [
+    {
+      "id": "aws-03",
+      "runtime": "pod",
+      "after": "provision",
+      "original_interruption_preserved": true,
+      "create_plan": 2,
+      "steady_plan": 0,
+      "destroy_plan": 2,
+      "state_empty": true,
+      "resource_checks": "passed",
+      "owned_containers_remaining": 0
+    },
+    {
+      "id": "aws-release-guard",
+      "runtime": "kind",
+      "after": "provision",
+      "original_interruption_preserved": true,
+      "create_plan": 2,
+      "steady_plan": 0,
+      "destroy_plan": 2,
+      "state_empty": true,
+      "resource_checks": "passed",
+      "xr_and_composed_objects_removed": true,
+      "owned_nodes_remaining": 0
+    }
+  ]
+}

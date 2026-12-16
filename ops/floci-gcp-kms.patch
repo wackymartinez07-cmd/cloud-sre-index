@@ -1,0 +1,38 @@
+--- a/src/main/java/io/floci/gcp/services/cloudkms/CloudKmsService.java
++++ b/src/main/java/io/floci/gcp/services/cloudkms/CloudKmsService.java
+@@ -519,6 +519,7 @@
+         String versionName = cryptoKeyName + "/cryptoKeyVersions/" + versionNumber;
+         StoredCryptoKeyVersion version = versionStore.get(versionName)
+                 .orElseThrow(() -> GcpException.invalidArgument("Decryption failed: the ciphertext is invalid"));
++        requireEnabled(version);
+         byte[] plaintext = KmsCrypto.decrypt(version.getKeyMaterialBase64(), ciphertext, aad);
+         boolean usedPrimary = Integer.valueOf(versionNumber).equals(key.getPrimaryVersion());
+         return new DecryptResult(plaintext, usedPrimary);
+--- a/src/test/java/io/floci/gcp/services/cloudkms/CloudKmsServiceTest.java
++++ b/src/test/java/io/floci/gcp/services/cloudkms/CloudKmsServiceTest.java
+@@ -125,6 +125,25 @@
+         assertEquals("FAILED_PRECONDITION", ex.getGcpStatus());
+     }
+ 
++    @Test
++    void decryptChecksTheVersionInTheCiphertextAfterRotation() {
++        String key = symmetricKey("k1").getName();
++        byte[] aad = new byte[0];
++        byte[] plaintext = "config".getBytes(StandardCharsets.UTF_8);
++        byte[] old = service.encrypt(key, plaintext, aad).ciphertext();
++        StoredCryptoKeyVersion next = service.createCryptoKeyVersion(key);
++        service.updateCryptoKeyPrimaryVersion(key, String.valueOf(next.getVersionNumber()));
++        byte[] current = service.encrypt(key, plaintext, aad).ciphertext();
++
++        assertArrayEquals(plaintext, service.decrypt(key, old, aad).plaintext());
++        service.updateCryptoKeyVersionState(key + "/cryptoKeyVersions/1", "DISABLED");
++        GcpException ex = assertThrows(GcpException.class, () -> service.decrypt(key, old, aad));
++        assertEquals("FAILED_PRECONDITION", ex.getGcpStatus());
++        assertArrayEquals(plaintext, service.decrypt(key, current, aad).plaintext());
++        service.updateCryptoKeyVersionState(key + "/cryptoKeyVersions/1", "ENABLED");
++        assertArrayEquals(plaintext, service.decrypt(key, old, aad).plaintext());
++    }
++
+     @Test
+     void destroyThenRestoreVersion() {
+         StoredCryptoKey key = symmetricKey("k1");

@@ -1,0 +1,103 @@
+{
+  "python": "3.13.18",
+  "base": "docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3",
+  "node": "docker.io/kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5",
+  "crossplane": "ghcr.io/crossplane/crossplane@sha256:c94d330a1a9db1d407ee3d8f163d8ac3bd9ae0872a3fa3e81381575fe6e05957",
+  "function": "ghcr.io/crossplane-contrib/function-patch-and-transform@sha256:66a95d9bda6639278b8cb65eeb6ae56a4514655cd28908b14ff24dddbaf821aa",
+  "renderer": "docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+  "providers": {
+    "aws": {
+      "name": "aws",
+      "version": "5.100.0",
+      "sha256": "9750423138bb01ecaa5cec1a6691664f7783d301fb1628d3b64a231b6b564e0e"
+    },
+    "gcp": {
+      "name": "google",
+      "version": "7.36.0",
+      "sha256": "6b8a6d7c5d88c0cd62deb9a3833fef5c1bc36b6a7c93a6a6e11ce7461f8c1e78"
+    },
+    "azure": {
+      "name": "azurerm",
+      "version": "3.117.1",
+      "sha256": "7c7741f66ff5b05051db4b6c3d9bad68c829f9e920a7f1debdca0ab8e50836a3"
+    }
+  },
+  "emulators": {
+    "aws": {
+      "image": "docker.io/floci/floci@sha256:8e4febf54c41f18b68d7970e81143fea68ed5f50c54688fae0f23a122587a7b5",
+      "version": "2.6.0",
+      "env": {
+        "FLOCI_STORAGE_MODE": "memory",
+        "FLOCI_STORAGE_SERVICES_RESOURCEEXPLORER2_MODE": "memory",
+        "FLOCI_SERVICES_EC2_PUBLISH_SECURITY_GROUP_PORTS": "false",
+        "FLOCI_TLS_ENABLED": "false"
+      }
+    },
+    "gcp": {
+      "image": "docker.io/floci/floci-gcp@sha256:30ebee6fd89537e7be300a2d0111549c6c8a8bae5a3284ec95397db700d1f760",
+      "version": "0.14.0",
+      "env": {
+        "FLOCI_GCP_STORAGE_MODE": "memory",
+        "FLOCI_GCP_TLS_ENABLED": "false"
+      }
+    },
+    "azure": {
+      "image": "docker.io/floci/floci-az@sha256:2fd1b14fb921e5039c81cb4faa1ae6d8c2cb4610c32ac1defc5f3cee8a394cfe",
+      "version": "0.18.0",
+      "env": {
+        "FLOCI_AZ_STORAGE_MODE": "memory",
+        "FLOCI_AZ_TLS_ENABLED": "true",
+        "FLOCI_AZ_TLS_HTTPS_PORT": "0",
+        "FLOCI_AZ_PARITY_OVERRIDES_RESOURCE_GROUP_DELETE": "true"
+      }
+    }
+  },
+  "gcpBuild": {
+    "version": "0.14.0+kms.1",
+    "builder": "quay.io/quarkus/ubi-quarkus-mandrel-builder-image@sha256:320f3ba45d4dce13a39013c36b6bbfe67aa262130ebaea564245d406021abd0c",
+    "source": {
+      "url": "https://codeload.github.com/floci-io/floci-gcp/tar.gz/8c909f5fa74e81489b4e7d93f9144bfc75582337",
+      "sha256": "93ae772924b810e641f001d980e5bdff078f8746bb33b538491144c5ac3de53d"
+    },
+    "maven": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.0/apache-maven-3.10.0-bin.tar.gz",
+      "sha256": "a46cc51bc74fa23fd267c7a0b9132b146dcf526da60d31aa5174e565632e9e0e"
+    }
+  },
+  "rendererPackages": {
+    "nodejs": "18.20.4+dfsg-1~deb12u3",
+    "chromium": "156.0.8078.149-1~deb12u1",
+    "chromium-sandbox": "156.0.8078.149-1~deb12u1",
+    "fonts-liberation": "1:1.07.4-11"
+  },
+  "files": {
+    "uv": {
+      "url": "https://files.pythonhosted.org/packages/3c/02/3b4eb5ec9e7fa1dc7d195a09e46dbc828ba671f728d7fe257ae6ec77c7b5/uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "58264a947daa2a6da71cd7d63542c0cb3369e70aec905fa13d936d7c67c93b28"
+    },
+    "tofu": {
+      "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_amd64.zip",
+      "sha256": "3bbd03884e96daa05e11c94ae3d785ba4506d945993c636868eb9b847e3298ba"
+    },
+    "kind": {
+      "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64",
+      "sha256": "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d"
+    },
+    "kubectl": {
+      "url": "https://dl.k8s.io/release/v1.37.0/bin/linux/amd64/kubectl",
+      "sha256": "6129359f4e1f3848a5572ccb0b26cf28b8ca08cef38c95a765b2f64a2c961a2f"
+    },
+    "helm": {
+      "url": "https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz",
+      "sha256": "6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656"
+    },
+    "chart": {
+      "url": "https://charts.crossplane.io/stable/crossplane-2.5.0.tgz",
+      "sha256": "bba8762b21d33c766fb32f23a18c4af34fabeeb59e90a8e7f2a3f3c55ca1e882"
+    },
+    "archify": {
+      "url": "https://github.com/tt-a1i/archify/releases/download/v3.3.5/archify.zip",
+      "sha256": "9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Run only a known project in a sibling checkout."""
+import argparse
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+HOME = Path(__file__).resolve().parent
+sys.path.insert(0, str(HOME / 'ops'))
+from catalog import entries, project
+
+
+def main():
+    parser = argparse.ArgumentParser(prog='lab')
+    parser.add_argument('action', choices=['list', 'prepare', 'demo', 'verify', 'diagram', 'audit'])
+    parser.add_argument('id', nargs='?')
+    args = parser.parse_args()
+    action, key = args.action, args.id
+    if action in ('audit', 'list'):
+        if key:
+            parser.error(f'{action} takes no project ID: {key}')
+        if action == 'audit':
+            from audit import audit
+            return audit(HOME.parent)
+        for entry in entries():
+            print('{id:24} {runtime:4}  {title}'.format(**entry))
+        return 0
+    if key == 'index' and action in ('prepare', 'diagram'):
+        row, tree = {'id': 'index', 'repo': HOME.name, 'path': '.'}, HOME
+    else:
+        rows = {c['id']: c for c in entries()}
+        if key not in rows:
+            parser.error(f'unknown project: {key or "<missing>"}; see lab list')
+        row = rows[key]
+        tree = project(row)
+    if (HOME / '.artifacts').is_symlink():
+        raise ValueError('unsafe .artifacts symlink')
+    os.chdir(HOME)
+    if action == 'prepare':
+        from setup_lab import prepare
+        prepare(row, tree)
+    elif action == 'diagram':
+        from diagrams import diagram
+        diagram(row, tree)
+    else:
+        from execute import execute
+        execute(row, tree, action)
+    return 0
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, RuntimeError, KeyError, subprocess.TimeoutExpired) as exc:
+        sys.exit(f'lab: {exc}')
+    except KeyboardInterrupt:
+        sys.exit('lab: interrupted')
